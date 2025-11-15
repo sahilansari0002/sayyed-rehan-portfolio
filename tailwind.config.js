@@ -1,28 +1,45 @@
-/** @type {import('tailwindcss').Config} */
+const { fontFamily } = require("tailwindcss/defaultTheme");
+
 module.exports = {
-  content: ["./src/**/*.{js,jsx}"],
   mode: "jit",
+  purge: ["./index.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
   theme: {
     extend: {
-      colors: {
-        primary: "#050816",
-        secondary: "#aaa6c3",
-        tertiary: "#151030",
-        "black-100": "#100d25",
-        "black-200": "#090325",
-        "white-100": "#f3f3f3",
+      fontFamily: {
+        sans: ["Inter var", ...fontFamily.sans],
+      },
+      borderRadius: {
+        DEFAULT: "8px",
+        secondary: "4px",
+        container: "12px",
       },
       boxShadow: {
-        card: "0px 35px 120px -15px #211e35",
+        DEFAULT: "0 1px 4px rgba(0, 0, 0, 0.1)",
+        hover: "0 2px 8px rgba(0, 0, 0, 0.12)",
       },
-      screens: {
-        xs: "450px",
+      colors: {
+        primary: {
+          DEFAULT: "#4F46E5",
+          hover: "#4338CA",
+        },
+        secondary: {
+          DEFAULT: "#6B7280",
+          hover: "#4B5563",
+        },
+        accent: {
+          DEFAULT: "#8B5CF6",
+          hover: "#7C3AED",
+        },
       },
-      backgroundImage: {
-        "hero-pattern":
-          "url('https://ik.imagekit.io/bqzlidc77g/my%20portfolio/herobg.png?updatedAt=1749961111628&tr=f-auto')",
+      spacing: {
+        "form-field": "16px",
+        section: "32px",
       },
     },
   },
-  plugins: [],
+  variants: {
+    extend: {
+      boxShadow: ["hover", "active"],
+    },
+  },
 };

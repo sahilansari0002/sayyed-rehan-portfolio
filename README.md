@@ -6,7 +6,11 @@ Rehan’s portrait opens the site, followed by a letter-by-letter reveal of his 
 
 ## Run locally
 
-Run `npm run build` with Node.js 18 or newer, then serve `dist` with `python -m http.server 8000 --directory dist`. The static build needs no dependencies. For Vite development, run `npm install` and `npm run dev`.
+Run `npm run dev` with Node.js 18+ and Python 3 installed, then open [localhost:8000](http://localhost:8000). Restart the command after editing.
+
+## Deploy
+
+Run `npm run build` and publish the `dist` folder. The build requires only Node.js.
 
 ## Edit the site
 
@@ -15,4 +19,3 @@ Run `npm run build` with Node.js 18 or newer, then serve `dist` with `python -m 
 - Adjust typography and responsive layouts in [style.css](public/style.css).
 - Portraits and fonts live in [public/assets](public/assets).
 
-The earlier React and Convex code remains in the repository for reference. The current portfolio runs entirely in the browser.

@@ -4,10 +4,15 @@ let ready;
 const portraitReady=new Promise(resolve=>ready=resolve);
 photo.onerror=()=>ready(false);
 photo.onload=()=>{
- ctx.translate(24,-42);
- ctx.clip(new Path2D('M351 117 Q373 103 401 101 Q427 75 477 86 C540 94 603 152 611 205 Q619 260 593 301 Q572 337 535 354 L531 416 L551 413 L579 451 Q681 498 699 504 Q741 517 756 587 L825 718 Q887 813 897 876 L867 990 L829 1100 H120 L91 928 Q80 870 112 817 L153 745 L174 670 L218 529 Q224 488 303 473 L379 442 L392 409 L391 405 Q363 405 354 390 L349 350 L343 300 Q310 296 313 250 L330 246 L342 199 Q334 174 358 149 L345 135 L363 142 Z'));
- ctx.drawImage(photo,0,0);ready(true)
-};photo.src='assets/rehan.webp';
+ // Keep the face centred between the two words throughout the intro.
+ ctx.save();
+ ctx.scale(1024 / 960, 1024 / 960);
+ ctx.translate(-250, -330);
+ ctx.clip(new Path2D('M612 483 L596 460 Q605 448 615 438 Q603 423 624 399 Q637 359 678 365 L729 367 Q787 375 811 404 Q853 446 833 505 Q846 562 813 577 L806 609 L808 644 Q820 644 834 662 L862 687 Q941 705 1014 732 Q1027 735 1032 775 Q1062 829 1065 879 Q1088 912 1086 948 Q1111 1019 1119 1090 Q1129 1101 1121 1123 Q1124 1167 1113 1207 L1092 1293 L466 1293 L479 1132 Q485 1105 483 1073 L495 995 L499 895 L512 803 Q513 780 529 774 L657 711 L680 677 L676 643 Q654 624 646 592 Q627 583 624 523 Q610 515 612 483 Z M979 1017 Q990 1116 1014 1139 Q995 1170 999 1234 L991 1236 Q974 1157 969 1080 Z'), 'evenodd');
+ ctx.drawImage(photo,0,0);
+ ctx.restore();
+ ready(true)
+};photo.src='assets/rehan-suit.webp';
 const texture=document.createElement('canvas');texture.width=870;texture.height=570;
 const grain=texture.getContext('2d'),rand=Math.random;
 for(let i=0;i<34000;i++){

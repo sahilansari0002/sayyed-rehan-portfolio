@@ -66,3 +66,5 @@ h1{top:14%;height:24%}.city{top:13%}.java{top:38%}
 #viewer div{padding:16px;text-align:center}
 html:has(#viewer[open]){overflow:hidden}
 @media(max-width:700px){.milestones{grid-template-columns:1fr;row-gap:36px}.milestones small{font-size:11px}.highlights-link{margin-left:12px}.bio .line{font-size:15px}}
+
+.brand img{object-position:45% 40%;clip-path:circle(49%);object-fit:cover}

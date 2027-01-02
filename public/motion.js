@@ -117,6 +117,22 @@ if('IntersectionObserver' in window){
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){all('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}}),{rootMargin:'-22% 0px -63% 0px'});
  all('main>section').forEach(el=>io.observe(el))
  const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){if(!quiet.matches)e.target.animate([{opacity:0,transform:'translateY(32px)'},{opacity:1}],{duration:670,easing:'ease-out'});reveal.unobserve(e.target)}}));
- all('h2,.prizes figure,article,.bio figure').forEach(el=>reveal.observe(el))
+ all('h2,.milestones figure,article,.bio figure').forEach(el=>reveal.observe(el))
 }
 
+
+const viewer = $('#viewer');
+all('.moments button').forEach(button => {
+ button.addEventListener('click', () => {
+  const source = button.querySelector('img');
+  const image = viewer.querySelector('img');
+  image.src = source.src;
+  image.alt = source.alt;
+  viewer.querySelector('div').textContent = button.closest('figure').querySelector('h3').textContent;
+  viewer.showModal();
+ });
+});
+viewer.querySelector('button').onclick = () => viewer.close();
+viewer.addEventListener('click', event => {
+ if (event.target === viewer) viewer.close();
+});
